@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.3.1 - 2026-12-02
+
+- The update button now reads the newest version (and its notes) from `CHANGELOG.md` on GitHub, and only downloads `AccuBridge.html` after you confirm. GitHub only needs `AccuBridge.html`, `README.md` and `CHANGELOG.md`.
+
+## 2.3.0 - 2026-12-02
+
+- "Nieuwste versie" button in the header downloads the latest `AccuBridge.html` from GitHub (`JeroenBL/AccuBridge`, branch `main`) and compares versions first.
+- Version number now comes from `tools/package.json` at build time.
+
 ## 2.2.0 - 2026-12-02
 
 - "Docs" and "Changelog" buttons in the page header open README and CHANGELOG in a pop-up (embedded by `build.js`, rendered with marked from a CDN).

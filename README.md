@@ -1,6 +1,6 @@
 # AccuBridge
 
-Version 2.2.0 (see CHANGELOG.md)
+Version 2.3.1 (see CHANGELOG.md)
 
 Converts the De Hoeve pricelist (`Exports/pricelist DEHOEVE-*.xlsx`) into a Strato import file, with a
 price-percentage correction and product images. From export to Strato import.
@@ -13,6 +13,12 @@ price-percentage correction and product images. From export to Strato import.
 4. Check the preview, then **Download Strato import**. The file is named after today, e.g. `2026-12-02.xlsx`.
 
 An existing Strato import can also be opened to view it (no brand select then).
+
+## Updating
+
+The "Nieuwste versie" button in the page header checks the newest version in `CHANGELOG.md` and then downloads `AccuBridge.html` from
+https://github.com/JeroenBL/AccuBridge (branch `main`). To release: bump `version` in `tools/package.json`,
+add the new `## x.y.z` entry at the top of CHANGELOG (the button reads the version from there), run `node tools/build.js`, commit and push `AccuBridge.html`, `README.md` and `CHANGELOG.md`. The repo must be public for the button to work.
 
 ## Requirements
 
