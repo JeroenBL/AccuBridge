@@ -1,0 +1,29 @@
+# Changelog
+
+## 2.2.0 - 2026-12-02
+
+- "Docs" and "Changelog" buttons in the page header open README and CHANGELOG in a pop-up (embedded by `build.js`, rendered with marked from a CDN).
+
+## 2.1.0 - 2026-12-02
+
+- More images: `probe_images.js` finds photos on de-hoeve.nl for products missing on the product site (`tools/extra.json`).
+- Image entry by hand is now an inline field in the table (click "+ foto" or an image); fixes the blocked pop-up.
+- Varta product pages that list several images now use the photo, not the drawings.
+- Button renamed to "Download Strato import"; subtitle is "Van 'DeHoeve' prijslijst naar Strato import".
+- Restyled page (gradient header, pill brand toggles, stat tiles, zebra table, thumbnail zoom); logo in header fixed.
+- Version shown in the page header; README has a Requirements section.
+
+## 2.0.0 - 2026-12-02
+
+- Base is now `Exports/pricelist DEHOEVE-dec-26.xlsx` (tabs VAR, PB, EXI) instead of the old Vendit export.
+- Brand checkboxes in the page; selected brands go into one `YYYY-MM-DD.xlsx`.
+- Shared logic in `tools/core.js`; `make.js` (CLI) and `build.js` replace `build.py`.
+- Folder `ExportsVendit` renamed to `Exports`.
+
+## 1.0.0 - 2026-12-02
+
+- Export to Strato import conversion, output named by date.
+- `AccuBridge.html`: load file, preview with thumbnails, general and per-group price percentage, download.
+- Image map crawled from dehoevemultipower.nl (892 products), matched on productnummer.
+- Logo (`logo.svg`) and favicon.
+- New `product_image` column added to the import.
