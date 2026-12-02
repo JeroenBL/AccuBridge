@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.3.2 - 2026-12-02
+
+- Styled pop-ups: the update check now uses an in-page dialog (icon, release notes, Annuleren/Download buttons) instead of the browser's alert/confirm; Docs/Changelog dialogs get an accent header line and an open animation.
+
 ## 2.3.1 - 2026-12-02
 
 - The update button now reads the newest version (and its notes) from `CHANGELOG.md` on GitHub, and only downloads `AccuBridge.html` after you confirm. GitHub only needs `AccuBridge.html`, `README.md` and `CHANGELOG.md`.

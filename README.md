@@ -1,6 +1,6 @@
 # AccuBridge
 
-Version 2.3.1 (see CHANGELOG.md)
+Version 2.3.2 (see CHANGELOG.md)
 
 Converts the De Hoeve pricelist (`Exports/pricelist DEHOEVE-*.xlsx`) into a Strato import file, with a
 price-percentage correction and product images. From export to Strato import.
