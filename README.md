@@ -1,6 +1,6 @@
 # AccuBridge
 
-Version 2.3.2 (see CHANGELOG.md)
+Version 2.5.1 (see CHANGELOG.md)
 
 Converts the De Hoeve pricelist (`Exports/pricelist DEHOEVE-*.xlsx`) into a Strato import file, with a
 price-percentage correction and product images. From export to Strato import.
@@ -10,9 +10,18 @@ price-percentage correction and product images. From export to Strato import.
 1. Open `AccuBridge.html` in a browser (needs internet for the SheetJS library and the product images).
 2. Choose the pricelist. Tick the brands for the import (Varta = tab `VAR`, Powerboozt = tab `PB`, Exide = tab `EXI`); all selected brands go into one file.
 3. Set the price correction in % (general, or per product type under "Afwijkend % per productgroep").
-4. Check the preview, then **Download Strato import**. The file is named after today, e.g. `2026-12-02.xlsx`.
+4. Check the preview. Tick "Afbeeldingen opnemen" to add the `product_image` column; by default it is left out (original template layout, handy for a first test import). Then **Download Strato import**. The file is named after today, e.g. `2026-12-02.xlsx`.
 
 An existing Strato import can also be opened to view it (no brand select then).
+
+## AccuShop (proof of concept)
+
+`AccuShop.html` is a separate customer-facing page: browse batteries, filter by brand/type/search, add to a
+reservation, fill in name and e-mail, place it. There is no server: the reservation is kept in the visitor's
+browser (localStorage) and can be mailed with a prefilled message to `SHOP_EMAIL` (placeholder `info@example.com`
+at the top of the script in `tools/shop.template.html`). "Beheer" in the footer lists reservations on that browser and exports CSV.
+Build with `node tools/build_shop.js`. Not in the POC: stock levels, real order storage, payment, accounts.
+Note: the prices shown are the `bruto` prices from the pricelist; check these are meant for customers before publishing.
 
 ## Updating
 
@@ -29,7 +38,7 @@ add the new `## x.y.z` entry at the top of CHANGELOG (the button reads the versi
 
 ```
 cd tools && npm install          # once
-node make.js PB,EXI 3.5          # brands VARTA,PB,EXI (any subset), optional pct -> ../<date>.xlsx
+node make.js PB,EXI 3.5          # brands VARTA,PB,EXI (any subset), optional pct -> ../<date>.xlsx (add --no-images to drop product_image)
 node build.js                    # rebuild ../AccuBridge.html after editing template.html / core.js / README / CHANGELOG (they are embedded in the page)
 python scrape_images.py          # refresh images.json from dehoevemultipower.nl (then run build.js)
 node probe_images.js             # look for photos of products still without image -> extra.json (then run build.js)

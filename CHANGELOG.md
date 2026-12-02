@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.5.1 - 2026-12-02
+
+- AccuShop: cards show brand and product code as the title, with specs only in the chips (no more repeated specs in the name).
+
+## 2.5.0 - 2026-12-02
+
+- Option "Afbeeldingen opnemen" (off by default) in `AccuBridge.html`: leave it off to export the Strato import without the `product_image` column, i.e. exactly the original template layout, for testing whether the import works. CLI: `node make.js PB,EXI 0 --no-images`.
+
+## 2.4.0 - 2026-12-02
+
+- New proof of concept `AccuShop.html` (separate file): customers browse the Varta, Powerboozt and Exide batteries (photo, specs, price), filter and sort, and reserve one or more. Reservations are stored in the visitor's browser and can be sent by e-mail; a "Beheer" view lists them and exports CSV.
+- `tools/build_shop.js` builds it from the pricelist; `core.js` now also returns V, Ah and CCA per product.
+
 ## 2.3.2 - 2026-12-02
 
 - Styled pop-ups: the update check now uses an in-page dialog (icon, release notes, Annuleren/Download buttons) instead of the browser's alert/confirm; Docs/Changelog dialogs get an accent header line and an open animation.
